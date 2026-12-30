@@ -1,0 +1,224 @@
+{
+  "site": {
+    "handle": "HassanTechno",
+    "updated": "2026-12-30",
+    "role": {
+      "fa": "توسعه‌دهنده اندروید · Kotlin و Jetpack Compose",
+      "ckb": "گەشەپێدەری ئەندرۆید · Kotlin و Jetpack Compose",
+      "kmr": "Pêşvebirê Androidê · Kotlin û Jetpack Compose"
+    },
+    "bio": {
+      "fa": "ایده‌ها را به تجربه‌های دیجیتال کاربردی تبدیل می‌کنم. اینجا کارها و پروژه‌های من را می‌بینید؛ از اپلیکیشن‌های اندروید تا ربات‌های تلگرام — یک‌جا و همیشه به‌روز.",
+      "ckb": "ئایدیاکان دەگۆڕم بۆ ئەزموونی دیجیتاڵی بەکەڵک. لێرە کار و پڕۆژەکانم دەبینیت؛ لە ئەپی ئەندرۆیدەوە تا بۆتەکانی تێلێگرام — لە یەک شوێن و هەمیشە نوێ.",
+      "kmr": "Fikran dimeşînim bo ezmûnên dîjîtal ên bikêr. Li vir kar û projeyên min dibînî; ji sepên Androidê bigire heta botên Telegramê — li cihekî û her tim nû."
+    },
+    "links": [
+      { "type": "instagram", "label": "Instagram", "url": "https://instagram.com/HassanTechno" },
+      { "type": "telegram", "label": "Telegram", "url": "https://t.me/HassanTechno" },
+      { "type": "github", "label": "GitHub", "url": "https://github.com/HassanTechno" },
+      { "type": "x", "label": "X", "url": "https://x.com/HassanTechnoo" },
+      { "type": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com/in/HassanTechno" },
+      { "type": "youtube", "label": "YouTube", "url": "https://youtube.com/@HassanTechnoo" }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "kurdtube",
+      "status": "progress",
+      "featured": true,
+      "icon": "play",
+      "year": "2026",
+      "category": {
+        "fa": "اپلیکیشن اندروید",
+        "ckb": "ئەپی ئەندرۆید",
+        "kmr": "Sepana Androidê"
+      },
+      "title": {
+        "fa": "KurdTube — پخش محتوای ویدیویی و صوتی",
+        "ckb": "KurdTube — لێدان و بینینی ناوەرۆکی ڤیدیۆیی و دەنگی",
+        "kmr": "KurdTube — lêdana naveroka vîdyoyî û dengî"
+      },
+      "description": {
+        "fa": "اپلیکیشن اندروید برای مرور، پخش و مدیریت محتوای ویدیویی و صوتی؛ ساخته‌شده با Kotlin و Jetpack Compose با رابط کاربری روان و مدرن.",
+        "ckb": "ئەپی ئەندرۆید بۆ گەڕان، لێدان و بەڕێوەبردنی ناوەرۆکی ڤیدیۆیی و دەنگی؛ بە Kotlin و Jetpack Compose دروستکراوە، بە ڕووکارێکی خێرا و مۆدێرن.",
+        "kmr": "Apek Androidê ji bo gerîn, lêdan û rêvebirina naveroka vîdyoyî û dengî; bi Kotlin û Jetpack Compose hatiye çêkirin, bi navrûyeke bilez û modern."
+      },
+      "tags": ["Kotlin", "Jetpack Compose", "Android"],
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/HassanTechno/KurdTube" }
+      ]
+    },
+    {
+      "id": "kurdvpnpro",
+      "status": "done",
+      "featured": true,
+      "icon": "shield",
+      "year": "2026",
+      "category": {
+        "fa": "اپلیکیشن اندروید · VPN",
+        "ckb": "ئەپی ئەندرۆید · VPN",
+        "kmr": "Sepana Androidê · VPN"
+      },
+      "title": {
+        "fa": "Kurd VPN Pro — اپلیکیشن VPN",
+        "ckb": "Kurd VPN Pro — ئەپی VPN",
+        "kmr": "Kurd VPN Pro — sepana VPN"
+      },
+      "description": {
+        "fa": "اپلیکیشن اندروید VPN با طراحی ساده و سریع برای کاربران کرد و فارسی‌زبان؛ همراه با آموزش‌های تصویری اتصال در اندروید، iOS و ویندوز و بروشورهای راهنما.",
+        "ckb": "ئەپی ئەندرۆیدی VPN بە دیزاینێکی سادە و خێرا بۆ بەکارهێنەرانی کورد و فارسیزمان؛ لەگەڵ فێرکاری وێنەیی بۆ بەستن لە ئەندرۆید، iOS و ویندۆز و برۆشووری ڕێبەر.",
+        "kmr": "Sepana Androidê ya VPN bi sêwiraneke sade û bilez ji bo bikarhênerên kurd û farisîziman; bi fêrkirinên wêneyî ji bo girêdanê li Android, iOS û Windowsê û broşûrên rêber."
+      },
+      "tags": ["Android", "Kotlin", "VPN"],
+      "links": [
+        { "label": "@KurdVpnPro", "url": "https://t.me/KurdVpnPro" }
+      ]
+    },
+    {
+      "id": "spoticanvasbot",
+      "status": "done",
+      "icon": "bot",
+      "year": "2026",
+      "category": {
+        "fa": "ربات تلگرام",
+        "ckb": "بۆتی تێلێگرام",
+        "kmr": "Bota Telegramê"
+      },
+      "title": {
+        "fa": "SpotiCanvasBot — ربات کانواس اسپاتیفای",
+        "ckb": "SpotiCanvasBot — بۆتی Canvasی سپۆتیفای",
+        "kmr": "SpotiCanvasBot — bota Canvas a Spotify"
+      },
+      "description": {
+        "fa": "ربات تلگرامی که ویدیوهای Canvas ترک‌های اسپاتیفای را پیدا کرده و در چت ارسال می‌کند؛ با پرداخت درون‌رباتی Stars، سیستم دعوت دوستان و پنل کامل مدیریت.",
+        "ckb": "بۆتێکی تێلێگرام کە ڤیدیۆکانی Canvasی گۆرانییەکانی سپۆتیفای دەدۆزێتەوە و لە چات دەینێرێت؛ لەگەڵ پارەدانی Stars، سیستەمی بانگهێشتی هاوڕێیان و پانێڵی تەواوی بەڕێوەبردن.",
+        "kmr": "Boteke Telegramê ku vîdyoyên Canvas ên stranên Spotify dibîne û di nav sohbetê de dişîne; bi dayîna Stars, pergala vexwendina hevalan û panela rêvebirinê ya temam."
+      },
+      "tags": ["Telegram Bot", "JavaScript", "Serverless"],
+      "links": [
+        { "label": "@SpotiCanvasBot", "url": "https://t.me/SpotiCanvasBot" }
+      ]
+    },
+    {
+      "id": "youtube-downloader",
+      "status": "progress",
+      "icon": "music",
+      "year": "2026",
+      "category": {
+        "fa": "اپلیکیشن اندروید",
+        "ckb": "ئەپی ئەندرۆید",
+        "kmr": "Sepana Androidê"
+      },
+      "title": {
+        "fa": "یوتوب دانلودر — موسیقی از یوتیوب",
+        "ckb": "داگرەری یوتیوب — مۆزیک لە یوتیوب",
+        "kmr": "Daxistokê YouTube — muzîk ji YouTube"
+      },
+      "description": {
+        "fa": "اپلیکیشن اندروید برای دانلود صدا و موسیقی از یوتیوب با تبدیل خودکار به MP3، دانلود پس‌زمینه، پخش آفلاین و رابط کاربری فارسی، سورانی و انگلیسی.",
+        "ckb": "ئەپی ئەندرۆید بۆ داگرتنی دەنگ و مۆزیک لە یوتیوب بە گۆڕینی خۆکار بۆ MP3، داگرتنی لە پاشەوە، لێدانی ئۆفلاین و ڕووکاری فارسی، سۆرانی و ئینگلیزی.",
+        "kmr": "Apek Androidê ji bo daxistina deng û muzîkê ji YouTube bi veguherîna xweber bo MP3, daxistina paşve, lêdana offline û navrûya farisî, soranî û îngilîzî."
+      },
+      "tags": ["Android", "Kotlin", "MP3"],
+      "links": []
+    },
+    {
+      "id": "segasimulator",
+      "status": "progress",
+      "icon": "gamepad",
+      "year": "2026",
+      "category": {
+        "fa": "اپلیکیشن اندروید · شبیه‌ساز",
+        "ckb": "ئەپی ئەندرۆید · هاوشێوەکەر",
+        "kmr": "Sepana Androidê · Simulator"
+      },
+      "title": {
+        "fa": "SegaSimulator — شبیه‌ساز کنسول‌های سگا",
+        "ckb": "SegaSimulator — هاوشێوەکەری کۆنسۆڵەکانی سێگا",
+        "kmr": "SegaSimulator — simulatora konsolên Sega"
+      },
+      "description": {
+        "fa": "شبیه‌ساز کنسول‌های سگا برای اندروید، مبتنی بر هسته Genesis Plus GX، با نت‌پلی LAN و خرید درون‌برنامه‌ای؛ نوشته‌شده با Kotlin و Jetpack Compose.",
+        "ckb": "هاوشێوەکەری کۆنسۆڵەکانی سێگا بۆ ئەندرۆید، لەسەر بنەمای ناوکی Genesis Plus GX، لەگەڵ یاریکردنی LAN و کڕینی ناوەکی؛ بە Kotlin و Jetpack Compose نووسراوە.",
+        "kmr": "Simulatora konsolên Sega ji bo Androidê, li ser bingeha kernelê Genesis Plus GX, bi lîstika LAN û kirîna hundirîn; bi Kotlin û Jetpack Compose hatiye nivîsandin."
+      },
+      "tags": ["Kotlin", "Jetpack Compose", "Emulator"],
+      "links": []
+    },
+    {
+      "id": "traceo",
+      "status": "done",
+      "icon": "chat",
+      "year": "2026",
+      "category": {
+        "fa": "اپلیکیشن اندروید",
+        "ckb": "ئەپی ئەندرۆید",
+        "kmr": "Sepana Androidê"
+      },
+      "title": {
+        "fa": "Traceo — گفتگو بدون ذخیره شماره",
+        "ckb": "Traceo — گفتوگۆ بەبێ هەڵگرتنی ژمارە",
+        "kmr": "Traceo — axaftin bê tomarkirina jimareyê"
+      },
+      "description": {
+        "fa": "شروع گفتگو در واتساپ، تلگرام و پیام‌رسان‌های دیگر بدون ذخیره‌کردن شماره مخاطب؛ سریع، ساده و امن.",
+        "ckb": "دەستپێکردنی گفتوگۆ لە واتساپ، تێلێگرام و پەیامنێرەکانی تر بەبێ هەڵگرتنی ژمارەی ئامانج؛ خێرا، سادە و پارێزراو.",
+        "kmr": "Destpêkirina axaftinê li WhatsApp, Telegram û peyamberên din bê tomarkirina jimareya kesê din; bilez, sade û ewle."
+      },
+      "tags": ["Android", "Kotlin", "Jetpack Compose"],
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/HassanTechno/Traceo" }
+      ]
+    },
+    {
+      "id": "whatsappdirect",
+      "status": "done",
+      "icon": "link",
+      "year": "2026",
+      "category": {
+        "fa": "اپلیکیشن اندروید",
+        "ckb": "ئەپی ئەندرۆید",
+        "kmr": "Sepana Androidê"
+      },
+      "title": {
+        "fa": "WhatsAppDirect — پیام بدون ذخیره شماره",
+        "ckb": "WhatsAppDirect — نامە بەبێ هەڵگرتنی ژمارە",
+        "kmr": "WhatsAppDirect — peyam bê tomarkirina jimareyê"
+      },
+      "description": {
+        "fa": "ساخت لینک گفتگوی واتساپ با شماره و متن دلخواه، بدون نیاز به ذخیره‌کردن شماره مخاطب.",
+        "ckb": "دروستکردنی لینکی گفتوگۆی واتساپ بە ژمارە و دەقی دڵخواز، بەبێ پێویستی بە هەڵگرتنی ژمارەی ئامانج.",
+        "kmr": "Çêkirina lînka axaftina WhatsApp bi jimare û nivîsa dilxwaz, bê hewcedariya tomarkirina jimareya kesê din."
+      },
+      "tags": ["Android", "Kotlin", "WhatsApp"],
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/HassanTechno/WhatsAppDirect" }
+      ]
+    },
+    {
+      "id": "kurdvpn-tutorials",
+      "status": "done",
+      "icon": "book",
+      "year": "2026",
+      "category": {
+        "fa": "آموزش تصویری · طراحی",
+        "ckb": "فێرکاری وێنەیی · دیزاین",
+        "kmr": "Fêrkirina wêneyî · Sêwiran"
+      },
+      "title": {
+        "fa": "آموزش‌های تصویری Kurd VPN Pro",
+        "ckb": "فێرکارییە وێنەییەکانی Kurd VPN Pro",
+        "kmr": "Fêrkirinên wêneyî yên Kurd VPN Pro"
+      },
+      "description": {
+        "fa": "مجموعه‌ای از آموزش‌های تصویری برای اتصال به سرورها در اندروید، iOS و ویندوز؛ دوزبانه (فارسی و سورانی)، با قالب یکپارچه و آمادهٔ انتشار در کانال تلگرام.",
+        "ckb": "کۆمەڵەیەک فێرکاری وێنەیی بۆ بەستن بە سێرڤەرەکان لە ئەندرۆید، iOS و ویندۆز؛ دووزمانی (فارسی و سۆرانی)، بە قاڵبێکی یەکگرتوو و ئامادە بۆ بڵاوکردنەوە لە کاناڵی تێلێگرام.",
+        "kmr": "Komeke fêrkirinên wêneyî ji bo girêdana bi serveran li Android, iOS û Windowsê; duzimanî (farisî û soranî), bi qalibeke yekgirtî û amade ji bo weşandinê li kanala Telegramê."
+      },
+      "tags": ["HTML", "CSS", "Design"],
+      "links": [
+        { "label": "@KurdVpnPro", "url": "https://t.me/KurdVpnPro" }
+      ]
+    }
+  ]
+}
