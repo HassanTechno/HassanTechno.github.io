@@ -8,7 +8,7 @@
 
   /* ---------- Config ---------- */
   const DATA_URL = 'data/tasks.json';
-  const REPO_RAW = 'https://raw.githubusercontent.com/HassanTechno/WebSite-Project/main/data/tasks.json';
+  const REPO_RAW = 'https://raw.githubusercontent.com/HassanTechno/HassanTechno.github.io/main/data/tasks.json';
 
   const LANGS = ['fa', 'ckb', 'kmr'];
   const RTL = { fa: true, ckb: true, kmr: false };
