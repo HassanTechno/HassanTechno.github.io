@@ -482,16 +482,6 @@
       renderTasks();
     });
 
-    // Card spotlight (delegated pointermove)
-    const grid = $('#tasksGrid');
-    grid.addEventListener('pointermove', (event) => {
-      const card = event.target.closest ? event.target.closest('.task-card') : null;
-      if (!card || card.classList.contains('skeleton')) return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (((event.clientX - rect.left) / rect.width) * 100).toFixed(1) + '%');
-      card.style.setProperty('--my', (((event.clientY - rect.top) / rect.height) * 100).toFixed(1) + '%');
-    });
-
     // Retry
     $('#retryBtn').addEventListener('click', loadData);
 
