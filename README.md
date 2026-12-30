@@ -20,7 +20,7 @@
 - کارت‌های ویژه (featured) بزرگ‌تر در دو ستون، فیلتر وضعیت، آمار زنده در هدر، انیمیشن ورود کارت‌ها
 - خواندن کارها به‌صورت زنده از `data/tasks.json` (هر تغییری در گیت‌هاب بعد از push در سایت دیده می‌شود)
 - تصویر پیش‌نمایش برای اشتراک‌گذاری (Open Graph) مخصوص لینک بیو اینستاگرام
-- صفحه ۴۰۴ اختصاصی و اعتبارسنجی خودکار فایل کارها با GitHub Actions
+- صفحه ۴۰۴ اختصاصی و اسکریپت بررسی صحت فایل کارها (`scripts/validate-tasks.mjs`)
 
 ---
 
@@ -41,7 +41,7 @@ WebSite-Project/
 │  │  └─ LoewNextArabic-Heavy.woff2     (تیترهای بزرگ)
 │  └─ img/ (favicon.svg, og.png, apple-touch-icon.png)
 ├─ scripts/validate-tasks.mjs  ← بررسی صحت فایل tasks.json
-└─ .github/workflows/validate.yml
+└─ .nojekyll
 ```
 
 ---
@@ -54,7 +54,7 @@ WebSite-Project/
 2. روی آیکون مداد (Edit) کلیک کنید.
 3. کار جدید را به آرایه `tasks` اضافه کنید یا کار موجود را تغییر دهید.
 4. دکمه **Commit changes** را بزنید.
-5. حدود ۱ تا ۲ دقیقه بعد سایت به‌روز می‌شود (خودِ GitHub Action هم فایل را بررسی می‌کند).
+5. حدود ۱ تا ۲ دقیقه بعد سایت به‌روز می‌شود.
 
 ### نمونه یک کار
 
@@ -106,8 +106,8 @@ WebSite-Project/
 
 - متن‌های چندزبانه (`title`، `description`، `category`) می‌توانند هم شیء سه‌زبانه (`fa` / `ckb` / `kmr`) باشند هم یک رشته ساده. اگر یکی از زبان‌ها نبود، همان متن `fa` نمایش داده می‌شود؛ پس می‌توانید فعلاً فقط فارسی بنویسید و بعداً ترجمه‌ها را اضافه کنید.
 - فقط لینک‌هایی که با `http://` یا `https://` شروع شوند نمایش داده می‌شوند.
-- بعد از ویرایش، حتماً یک ویرگول (`,`) بین کارت‌ها و آکولادها را چک کنید. اگر فایلJSON خراب باشد، GitHub Actions خطا را در تب **Actions** نشان می‌دهد.
-- برای تست محلی قبل از push (اگر Node نصب است):
+- بعد از ویرایش، حتماً ویرگول (`,`) بین کارت‌ها و آکولادها را چک کنید. اگر فایل JSON خراب باشد، کارت‌ها در سایت نمایش داده نمی‌شوند و پیام «بارگذاری کارها ممکن نشد» ظاهر می‌شود؛ کافی است JSON را اصلاح کنید تا سایت دوباره درست شود.
+- برای تست محلی قبل از commit (اگر Node نصب است):
 
 ```powershell
 node scripts/validate-tasks.mjs
@@ -145,6 +145,30 @@ python -m http.server 8080
 ```
 
 سپس <http://localhost:3000> یا <http://localhost:8080> را باز کنید.
+
+---
+
+## ⚙️ اعتبارسنجی خودکار (اختیاری)
+
+اسکریپت `scripts/validate-tasks.mjs` فایل `data/tasks.json` را بررسی می‌کند. اگر می‌خواهید بعد از هر ویرایش، گیت‌هاب به‌صورت خودکار آن را اجرا کند، در سایت گیت‌هاب از مسیر **Add file → Create new file** فایل زیر را بسازید:
+
+مسیر: `.github/workflows/validate.yml`
+
+```yaml
+name: Validate tasks
+on:
+  push:
+    paths: ['data/tasks.json']
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/validate-tasks.mjs
+```
 
 ---
 
