@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ویرایشگر سایت HassanTechno</title>
+<style>
+  @font-face { font-family: 'Vazirmatn'; src: url('https://hassantechno.github.io/assets/fonts/Vazirmatn-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+  :root {
+    --bg: #070913; --panel: #0e1224; --panel-2: #141a33; --line: #232b4d; --text: #eef1ff; --muted: #9aa3c7; --faint: #6b7499;
+    --violet: #8b5cf6; --cyan: #22d3ee; --green: #34d399; --amber: #fbbf24; --red: #fb7185; --blue: #60a5fa;
+    --grad: linear-gradient(120deg, #7c3aed, #4f46e5 45%, #0e86b3);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; background:
+      radial-gradient(700px 420px at 100% 0%, rgba(124, 58, 237, .22), transparent 65%),
+      radial-gradient(700px 420px at 0% 10%, rgba(14, 165, 233, .16), transparent 65%), var(--bg);
+    color: var(--text); font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; font-size: 15px; line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(1120px, 100% - 28px); margin-inline: auto; padding: 22px 0 80px; }
+  input, select, textarea, button { font: inherit; color: inherit; }
+  input, select, textarea {
+    width: 100%; padding: 9px 12px; border-radius: 11px; background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    transition: border-color .2s, box-shadow .2s; line-height: 1.7;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgba(139, 92, 246, .25); }
+  textarea { min-height: 92px; resize: vertical; }
+  input[dir="ltr"], textarea[dir="ltr"] { text-align: left; }
+  label { display: block; font-size: .82rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+  .field { margin-bottom: 14px; }
+  .row { display: grid; gap: 12px; }
+  .row.c2 { grid-template-columns: 1fr 1fr; }
+  .row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .row.c4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 760px) { .row.c2, .row.c3, .row.c4 { grid-template-columns: 1fr; } }
+
+  header.top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 -6px 18px; padding: 10px 6px; background: rgba(7, 9, 19, .93); border-bottom: 1px solid var(--line); }
+  @media (max-width: 620px) {
+    header.top { gap: 8px; padding: 8px 6px; }
+    .logo { margin-inline-end: auto; }
+    .logo small { display: none; }
+    #btnReload, #btnPublish { padding: 8px 14px; font-size: .82rem; }
+    .lbl-full { display: none; }
+    .lbl-short { display: inline; }
+    .logo-mark { width: 34px; height: 34px; border-radius: 10px; font-size: 1.05rem; }
+    .logo b { font-size: .95rem; }
+  }
+  .logo { display: flex; align-items: center; gap: 10px; margin-inline-end: auto; }
+  .logo-mark { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; color: #fff; background: linear-gradient(135deg, #8b5cf6, #3b82f6 55%, #22d3ee); }
+  .logo b { font-size: 1.1rem; display: block; line-height: 1.3; }
+  .logo small { color: var(--muted); font-size: .78rem; display: block; line-height: 1.3; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; font-weight: 700; font-size: .88rem; white-space: nowrap; transition: transform .15s, background .2s, border-color .2s, opacity .2s; }
+  .btn:hover { background: #1b2244; border-color: #35406e; }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--grad); border-color: transparent; color: #fff; box-shadow: 0 10px 24px -12px rgba(99, 102, 241, .9); }
+  .btn.primary:hover { filter: brightness(1.1); }
+  .btn.danger { color: var(--red); border-color: rgba(251, 113, 133, .35); background: rgba(251, 113, 133, .08); }
+  .btn.danger:hover { background: rgba(251, 113, 133, .16); }
+  .btn.sm { padding: 5px 12px; font-size: .8rem; }
+  .btn[disabled] { opacity: .55; cursor: not-allowed; }
+  .btn.icon { padding: 5px 10px; }
+  .lbl-short { display: none; }
+
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; font-size: .76rem; font-weight: 700; border: 1px solid transparent; white-space: nowrap; line-height: 1.7; }
+  .b-ok { color: var(--green); background: rgba(52, 211, 153, .12); border-color: rgba(52, 211, 153, .3); }
+  .b-warn { color: var(--amber); background: rgba(251, 191, 36, .12); border-color: rgba(251, 191, 36, .3); }
+  .b-info { color: var(--blue); background: rgba(96, 165, 250, .12); border-color: rgba(96, 165, 250, .3); }
+  .b-prog { color: var(--amber); background: rgba(251, 191, 36, .12); border-color: rgba(251, 191, 36, .3); }
+  .b-plan { color: var(--cyan); background: rgba(34, 211, 238, .12); border-color: rgba(34, 211, 238, .3); }
+  .b-feat { color: #c4b5fd; background: rgba(139, 92, 246, .15); border-color: rgba(139, 92, 246, .35); }
+
+  .card { background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .015)), var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 4px; font-size: 1rem; font-weight: 800; }
+  .card p.hint { margin: 0 0 12px; color: var(--muted); font-size: .84rem; line-height: 1.9; }
+  .card p.hint code, details code { background: #1a2142; padding: 1px 6px; border-radius: 6px; font-size: .8rem; direction: ltr; display: inline-block; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--cyan); font-weight: 600; font-size: .86rem; }
+  details ol { padding-inline-start: 20px; color: var(--muted); font-size: .85rem; line-height: 2; margin: 8px 0 0; }
+  details b { color: var(--text); }
+
+  .tabs { display: flex; gap: 8px; margin: 6px 0 14px; }
+  .tab { padding: 8px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font-weight: 700; cursor: pointer; font-size: .9rem; }
+  .tab.active { background: var(--grad); color: #fff; border-color: transparent; }
+
+  .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .toolbar .grow { flex: 1; }
+  .toolbar .count { color: var(--muted); font-size: .84rem; }
+
+  ul.tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  li.task { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; flex-wrap: wrap; }
+  li.task .tic { width: 38px; height: 38px; flex: none; border-radius: 11px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--a1, #8b5cf6), var(--a2, #22d3ee)); }
+  li.task .tic svg { width: 20px; height: 20px; }
+  li.task .tmain { flex: 1; min-width: 180px; }
+  li.task .ttitle { font-weight: 700; font-size: .95rem; line-height: 1.6; }
+  li.task .tsub { color: var(--faint); font-size: .76rem; line-height: 1.6; direction: ltr; text-align: right; }
+  li.task .tacts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  li.task .tbadges { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+  .linkrow { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .linkrow.tasklink { grid-template-columns: 150px 1fr auto; }
+  .linkrow.tasklink .lurl { grid-column: auto; }
+  .linkrow.socialrow { grid-template-columns: 130px 150px 1fr auto; }
+  @media (max-width: 760px) {
+    .linkrow, .linkrow.tasklink, .linkrow.socialrow { grid-template-columns: 1fr auto; }
+    .linkrow .lurl { grid-column: 1 / -1; grid-row: 2; }
+    .linkrow [data-removeline] { grid-row: 1; grid-column: 2; }
+    .linkrow select, .linkrow > input:not(.lurl) { grid-row: 1; grid-column: 1; }
+    input, select, textarea { font-size: 16px; }
+    .modal { padding: 16px 14px; }
+    .overlay { padding: 10px 8px; }
+  }
+
+  .overlay { position: fixed; inset: 0; z-index: 50; background: rgba(3, 5, 12, .78); display: none; align-items: flex-start; justify-content: center; padding: 24px 12px; overflow-y: auto; }
+  .overlay.open { display: flex; }
+  .modal { width: min(860px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .9); }
+  .modal h3 { margin: 0 0 14px; font-size: 1.05rem; }
+  .modal .foot { position: sticky; bottom: -18px; z-index: 2; display: flex; gap: 8px; justify-content: flex-start; margin: 6px -4px 0; padding: 12px 4px 8px; background: var(--panel); border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .modal .foot .grow { flex: 1; }
+  .loc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (max-width: 760px) { .loc-grid { grid-template-columns: 1fr; } }
+  .loc-grid .lg { font-size: .72rem; color: var(--faint); margin-bottom: 3px; font-weight: 600; }
+  .checkline { display: flex; align-items: center; gap: 8px; padding-top: 26px; }
+  .checkline input { width: 18px; height: 18px; accent-color: var(--violet); }
+
+  #toast { position: fixed; inset-inline: 0; bottom: 20px; display: flex; justify-content: center; pointer-events: none; z-index: 90; }
+  #toast .t { max-width: min(560px, 92vw); padding: 11px 20px; border-radius: 14px; font-weight: 600; font-size: .9rem; background: #1a2142; border: 1px solid var(--line); box-shadow: 0 16px 40px -14px rgba(0, 0, 0, .8); opacity: 0; transform: translateY(10px); transition: opacity .25s, transform .25s; line-height: 1.8; }
+  #toast .t.show { opacity: 1; transform: none; }
+  #toast .t.ok { border-color: rgba(52, 211, 153, .5); color: #a7f3d0; }
+  #toast .t.err { border-color: rgba(251, 113, 133, .55); color: #fecdd3; }
+  .empty { text-align: center; color: var(--muted); padding: 26px 10px; border: 1px dashed var(--line); border-radius: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="logo">
+      <span class="logo-mark">H</span>
+      <span><b>ویرایشگر سایت HassanTechno</b><small>کارها را اینجا ویرایش کن، بعد یک‌کلیک منتشر کن</small></span>
+    </div>
+    <span id="dirtyBadge" class="badge b-warn" hidden>تغییرات منتشرنشده</span>
+    <button id="btnReload" class="btn" title="خواندن دوباره از گیت‌هاب"><span class="lbl-full">↻ بارگذاری از گیت‌هاب</span><span class="lbl-short">↻ بارگذاری</span></button>
+    <button id="btnPublish" class="btn primary"><span class="lbl-full">🚀 ذخیره و انتشار در گیت‌هاب</span><span class="lbl-short">🚀 انتشار</span></button>
+  </header>
+
+  <section id="tokenCard" class="card">
+    <h2>کلید گیت‌هاب (فقط بار اول لازم است)</h2>
+    <p class="hint">این کلید فقط در همین مرورگر (روی همین کامپیوتر) ذخیره می‌شود و جایی ارسال نمی‌شود؛ با آن ویرایشگر می‌تواند فایل سایت را در مخزن <code id="repoLabel">HassanTechno/HassanTechno.github.io</code> به‌روز کند.</p>
+    <div class="row c2">
+      <div class="field" style="margin-bottom:0">
+        <label for="tokenInput">کلید شخصی گیت‌هاب (Fine-grained token)</label>
+        <input id="tokenInput" type="password" dir="ltr" placeholder="github_pat_..." autocomplete="off">
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>&nbsp;</label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <button id="btnSaveToken" class="btn primary">ذخیره کلید</button>
+          <button id="btnTestToken" class="btn">بررسی اتصال</button>
+          <button id="btnClearToken" class="btn danger">حذف کلید</button>
+          <span id="tokenState" class="badge b-warn" style="align-self:center">کلید ذخیره نشده</span>
+        </div>
+      </div>
+    </div>
+    <details>
+      <summary>چطور کلید بسازم؟ (۴ مرحله، حدود ۲ دقیقه)</summary>
+      <ol>
+        <li>وارد گیت‌هاب شو و روی عکس پروفایل ← <b>Settings</b> کلیک کن.</li>
+        <li>از منوی پایین: <b>Developer settings</b> ← <b>Personal access tokens</b> ← <b>Fine-grained tokens</b> ← دکمه <b>Generate new token</b>.</li>
+        <li>در بخش <b>Repository access</b> گزینه <b>Only select repositories</b> را بزن و فقط <code>HassanTechno.github.io</code> را انتخاب کن. در بخش <b>Repository permissions</b> گزینه <b>Contents</b> را روی <b>Read and write</b> بگذار (بقیه لازم نیست).</li>
+        <li>دکمه <b>Generate token</b> را بزن، کلید ساخته‌شده را کپی کن و همین‌جا در کادر بالا بچسبان و «ذخیره کلید» را بزن. تاریخ انقضا را می‌توانی یک سال بگذاری.</li>
+      </ol>
+    </details>
+  </section>
+
+  <nav class="tabs" aria-label="بخش‌ها">
+    <button class="tab active" data-tab="tasks">📋 کارها</button>
+    <button class="tab" data-tab="site">🏠 اطلاعات بالای سایت و شبکه‌های اجتماعی</button>
+  </nav>
+
+  <!-- ===================== TASKS ===================== -->
+  <section id="tab-tasks">
+    <div class="card">
+      <div class="toolbar">
+        <button id="btnAddTask" class="btn primary">＋ افزودن کار جدید</button>
+        <span class="count" id="taskCount"></span>
+        <span class="grow"></span>
+        <button id="btnBackup" class="btn sm" title="ذخیره فایل JSON روی کامپیوتر">⬇ فایل پشتیبان</button>
+        <button id="btnRestore" class="btn sm" title="بارگذاری فایل JSON پشتیبان">⬆ بازگردانی از فایل</button>
+        <input id="fileInput" type="file" accept=".json,application/json" hidden>
+      </div>
+      <ul class="tasks" id="taskList"></ul>
+    </div>
+  </section>
+
+  <!-- ===================== SITE ===================== -->
+  <section id="tab-site" hidden>
+    <div class="card">
+      <h2>معرفی (Hero)</h2>
+      <p class="hint">این متن‌ها زیر عنوان بزرگ «HassanTechno» و در فوتر سایت نمایش داده می‌شوند. اگر ترجمه سورانی یا کرمانجی را خالی بگذاری، متن فارسی نشان داده می‌شود.</p>
+      <div class="field">
+        <label>عنوان / نقش (role)</label>
+        <div class="loc-grid">
+          <div><div class="lg">فارسی</div><input data-site="role" data-lang="fa" dir="rtl"></div>
+          <div><div class="lg">سۆرانی</div><input data-site="role" data-lang="ckb" dir="rtl"></div>
+          <div><div class="lg">Kurmancî</div><input data-site="role" data-lang="kmr" dir="ltr"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>متن معرفی (bio)</label>
+        <div class="loc-grid">
+          <div><div class="lg">فارسی</div><textarea data-site="bio" data-lang="fa" dir="rtl"></textarea></div>
+          <div><div class="lg">سۆرانی</div><textarea data-site="bio" data-lang="ckb" dir="rtl"></textarea></div>
+          <div><div class="lg">Kurmancî</div><textarea data-site="bio" data-lang="kmr" dir="ltr"></textarea></div>
+        </div>
+      </div>
+      <p class="hint" style="margin:0">تاریخ «آخرین به‌روزرسانی» هنگام انتشار، خودکار روی امروز تنظیم می‌شود.</p>
+    </div>
+
+    <div class="card">
+      <h2>شبکه‌های اجتماعی و لینک‌ها</h2>
+      <p class="hint">این لینک‌ها در فوتر سایت می‌آیند. دکمه تلگرام کنار «دیدن کارها» هم از لینک تلگرام همین لیست خوانده می‌شود (فقط لینک‌هایی که با <code>https://</code> شروع شوند نمایش داده می‌شوند).</p>
+      <div id="linksList"></div>
+      <button id="btnAddLink" class="btn sm">＋ افزودن لینک</button>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== TASK MODAL ===================== -->
+<div class="overlay" id="taskModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">کار جدید</h3>
+
+    <div class="row c4">
+      <div class="field"><label for="f-id">شناسه (انگلیسی، یکتا) *</label><input id="f-id" dir="ltr" placeholder="my-new-app"></div>
+      <div class="field"><label for="f-status">وضعیت *</label>
+        <select id="f-status">
+          <option value="done">انجام‌شده</option>
+          <option value="progress">در حال انجام</option>
+          <option value="planned">برنامه‌ریزی‌شده</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-icon">آیکون</label>
+        <select id="f-icon">
+          <option value="sparkles">درخشش (پیش‌فرض)</option>
+          <option value="play">پخش ویدیو</option>
+          <option value="shield">سپر / VPN</option>
+          <option value="bot">ربات</option>
+          <option value="music">موسیقی</option>
+          <option value="gamepad">بازی / دسته</option>
+          <option value="chat">گفتگو</option>
+          <option value="link">لینک</option>
+          <option value="book">آموزش / کتاب</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-year">سال</label><input id="f-year" dir="ltr" placeholder="2026"></div>
+    </div>
+
+    <div class="field">
+      <label>دسته‌بندی (برچسب کوچک بالای کارت)</label>
+      <div class="loc-grid">
+        <div><div class="lg">فارسی</div><input id="f-cat-fa" dir="rtl" placeholder="اپلیکیشن اندروید"></div>
+        <div><div class="lg">سۆرانی</div><input id="f-cat-ckb" dir="rtl"></div>
+        <div><div class="lg">Kurmancî</div><input id="f-cat-kmr" dir="ltr"></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>عنوان کار *</label>
+      <div class="loc-grid">
+        <div><div class="lg">فارسی *</div><input id="f-title-fa" dir="rtl"></div>
+        <div><div class="lg">سۆرانی</div><input id="f-title-ckb" dir="rtl"></div>
+        <div><div class="lg">Kurmancî</div><input id="f-title-kmr" dir="ltr"></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>توضیح کار *</label>
+      <div class="loc-grid">
+        <div><div class="lg">فارسی *</div><textarea id="f-desc-fa" dir="rtl"></textarea></div>
+        <div><div class="lg">سۆرانی</div><textarea id="f-desc-ckb" dir="rtl"></textarea></div>
+        <div><div class="lg">Kurmancî</div><textarea id="f-desc-kmr" dir="ltr"></textarea></div>
+      </div>
+    </div>
+
+    <div class="row c2">
+      <div class="field"><label for="f-tags">تکنولوژی‌ها / برچسب‌ها (با ویرگول انگلیسی جدا کن)</label><input id="f-tags" dir="ltr" placeholder="Kotlin, Android, Jetpack Compose"></div>
+      <div class="field"><label>ویژه؟</label>
+        <div class="checkline" style="padding-top:6px"><input type="checkbox" id="f-featured"><span style="font-size:.86rem;color:var(--muted)">کارت این کار بزرگ و تمام‌عرض نمایش داده شود</span></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>لینک‌های کار (اختیاری)</label>
+      <div id="linksEdit"></div>
+      <button type="button" id="btnAddTaskLink" class="btn sm">＋ افزودن لینک</button>
+    </div>
+
+    <div class="foot">
+      <button id="btnSaveTask" class="btn primary">تأیید</button>
+      <button id="btnCancelTask" class="btn">انصراف</button>
+      <span class="grow"></span>
+      <span id="modalHint" style="font-size:.78rem;color:var(--faint);align-self:center">بعد از تأیید، برای اعمال روی سایت دکمه «ذخیره و انتشار در گیت‌هاب» را بزن.</span>
+    </div>
+  </div>
+</div>
+
+<div id="toast" aria-live="polite"><div class="t" id="toastText"></div></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------------- Config ---------------- */
+  const CFG_KEY = 'ht-editor-cfg';
+  const TOKEN_KEY = 'ht-editor-token';
+  const DEFAULT_CFG = { owner: 'HassanTechno', repo: 'HassanTechno.github.io', branch: 'main', path: 'data/tasks.json' };
+  const cfg = Object.assign({}, DEFAULT_CFG, safeParse(localStorage.getItem(CFG_KEY)) || {});
+  let token = localStorage.getItem(TOKEN_KEY) || '';
+  let data = null;            // { site, tasks }
+  let lastLoadedJson = '';    // for dirty detection
+  let editingId = null;       // task id being edited (null = new)
+  let busy = false;
+
+  const ICONS = {
+    play: '<polygon points="7 4.5 20 12 7 19.5 7 4.5" fill="currentColor" stroke="none"/>',
+    shield: '<path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.1 7.5 9.8 4.4-1.7 7.5-5.2 7.5-9.8V6L12 3z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>',
+    bot: '<rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 8V4.5"/><circle cx="12" cy="3.2" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="14" r="1.2" fill="currentColor" stroke="none"/><path d="M2 13v3M22 13v3"/>',
+    music: '<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+    gamepad: '<rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="18.3" cy="13.3" r="1" fill="currentColor" stroke="none"/>',
+    chat: '<path d="M21 11.5a8.2 8.2 0 0 1-8.2 8.2H4l2.2-3.4A8.2 8.2 0 1 1 21 11.5z"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.1.1l2.3-2.3a5 5 0 0 0-7.1-7.1L11 4.9"/><path d="M14 11a5 5 0 0 0-7.1-.1l-2.3 2.3a5 5 0 0 0 7.1 7.1l1.3-1.3"/>',
+    book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/>',
+    sparkles: '<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>'
+  };
+  const ACCENTS = {
+    play: ['#8b5cf6', '#22d3ee'], shield: ['#38bdf8', '#6366f1'], bot: ['#34d399', '#0ea5e9'], music: ['#fb7185', '#f59e0b'],
+    gamepad: ['#f472b6', '#8b5cf6'], chat: ['#34d399', '#22d3ee'], link: ['#22d3ee', '#3b82f6'], book: ['#fbbf24', '#fb7185'], sparkles: ['#8b5cf6', '#22d3ee']
+  };
+  const STATUS_FA = { done: 'انجام‌شده', progress: 'در حال انجام', planned: 'برنامه‌ریزی‌شده' };
+  const LANG_LABEL = { fa: 'فارسی', ckb: 'سۆرانی', kmr: 'Kurmancî' };
+  const LINK_TYPES = [['instagram', 'Instagram'], ['telegram', 'Telegram'], ['github', 'GitHub'], ['x', 'X'], ['linkedin', 'LinkedIn'], ['youtube', 'YouTube'], ['link', 'لینک دیگر']];
+
+  /* ---------------- Helpers ---------------- */
+  function safeParse(s) { try { return JSON.parse(s); } catch (e) { return null; } }
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => [...document.querySelectorAll(sel)];
+  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.sparkles}</svg>`;
+  const locVal = (v, lang) => (typeof v === 'string' ? (lang === 'fa' ? v : '') : ((v && v[lang]) || ''));
+  const locFa = (v) => (typeof v === 'string' ? v : ((v && (v.fa || v.ckb || v.kmr)) || ''));
+  const locObj = (fa, ckb, kmr) => {
+    const o = {};
+    if ((fa || '').trim()) o.fa = fa.trim();
+    if ((ckb || '').trim()) o.ckb = ckb.trim();
+    if ((kmr || '').trim()) o.kmr = kmr.trim();
+    return o;
+  };
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const b64encode = (str) => { const bytes = new TextEncoder().encode(str); let bin = ''; const CH = 0x8000; for (let i = 0; i < bytes.length; i += CH) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH)); return btoa(bin); };
+  const b64decode = (b64) => { const bin = atob(String(b64).replace(/\s/g, '')); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return new TextDecoder().decode(bytes); };
+
+  let toastTimer = null;
+  function toast(msg, kind) {
+    const t = $('#toastText');
+    t.textContent = msg;
+    t.className = 't show' + (kind ? ' ' + kind : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.className = 't' + (kind ? ' ' + kind : ''); }, kind === 'err' ? 6000 : 3500);
+  }
+
+  const rawUrl = () => `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${cfg.path}`;
+  const apiUrl = () => `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}`;
+  const authHeaders = () => Object.assign({ Accept: 'application/vnd.github+json' }, token ? { Authorization: 'Bearer ' + token } : {});
+
+  /* ---------------- Dirty / badges ---------------- */
+  function currentJson() { return JSON.stringify(data, null, 2); }
+  function isDirty() { return !!data && currentJson() !== lastLoadedJson; }
+  function refreshBadges() {
+    $('#dirtyBadge').hidden = !isDirty();
+    const ts = $('#tokenState');
+    if (token) { ts.className = 'badge b-ok'; ts.textContent = 'کلید ذخیره شده ✓'; }
+    else { ts.className = 'badge b-warn'; ts.textContent = 'کلید ذخیره نشده'; }
+  }
+  window.addEventListener('beforeunload', (e) => { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* ---------------- Loading ---------------- */
+  function normalize(raw) {
+    const site = raw && typeof raw.site === 'object' && raw.site ? raw.site : {};
+    const tasks = raw && Array.isArray(raw.tasks) ? raw.tasks.filter((t) => t && typeof t === 'object') : [];
+    if (!Array.isArray(site.links)) site.links = [];
+    return { site, tasks };
+  }
+  function applyLoaded(raw) {
+    data = normalize(clone(raw));
+    // order keys for nicer JSON: site first then tasks — already the case
+    lastLoadedJson = currentJson();
+    renderAll();
+  }
+  async function loadRemote(silent) {
+    try {
+      const res = await fetch(rawUrl() + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const raw = await res.json();
+      applyLoaded(raw);
+      if (!silent) toast('محتوای سایت از گیت‌هاب خوانده شد ✓', 'ok');
+    } catch (err) {
+      // Fallback: GitHub API (works with token if raw is blocked)
+      try {
+        const res = await fetch(apiUrl() + `?ref=${cfg.branch}&t=` + Date.now(), { headers: authHeaders(), cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const j = await res.json();
+        applyLoaded(JSON.parse(b64decode(j.content)));
+        if (!silent) toast('محتوا از گیت‌هاب خوانده شد ✓', 'ok');
+      } catch (err2) {
+        if (!data) { data = { site: {}, tasks: [] }; lastLoadedJson = ''; renderAll(); }
+        toast('خواندن از گیت‌هاب ممکن نشد (اینترنت را провер کن). با داده‌های خالی ادامه می‌دهیم.', 'err');
+      }
+    }
+  }
+
+  /* ---------------- Validation ---------------- */
+  function validate() {
+    const errs = [];
+    const ids = new Set();
+    if (!data.site || typeof data.site !== 'object') errs.push('بخش site وجود ندارد');
+    if (!Array.isArray(data.tasks)) { errs.push('لیست کارها وجود ندارد'); return errs; }
+    data.tasks.forEach((t, i) => {
+      const w = 'کار ' + (i + 1) + (t.id ? ' (' + t.id + ')' : '');
+      if (!t.id || !/^[a-zA-Z0-9_-]+$/.test(t.id)) errs.push(w + ': شناسه خالی است یا کاراکتر غیرمجاز دارد (فقط حروف انگلیسی، عدد، - و _)');
+      else if (ids.has(t.id)) errs.push(w + ': شناسه تکراری است');
+      else ids.add(t.id);
+      if (!['done', 'progress', 'planned'].includes(t.status)) errs.push(w + ': وضعیت نامعتبر است');
+      if (!locFa(t.title)) errs.push(w + ': عنوان فارسی خالی است');
+      if (!locFa(t.description)) errs.push(w + ': توضیح فارسی خالی است');
+      (t.links || []).forEach((l, j) => {
+        if (!l || !/^https?:\/\/\S+$/i.test(String(l.url || ''))) errs.push(w + ': لینک ' + (j + 1) + ' آدرس معتبر ندارد (باید با https:// شروع شود)');
+        if (!l || !String(l.label || '').trim()) errs.push(w + ': لینک ' + (j + 1) + ' عنوان ندارد');
+      });
+    });
+    (data.site.links || []).forEach((l, j) => {
+      if (!l || !/^https?:\/\/\S+$/i.test(String(l.url || ''))) errs.push('لینک شبکه اجتماعی ' + (j + 1) + ': آدرس معتبر ندارد (باید با https:// شروع شود)');
+      if (!l || !String(l.label || '').trim()) errs.push('لینک شبکه اجتماعی ' + (j + 1) + ': عنوان ندارد');
+    });
+    return errs;
+  }
+
+  /* ---------------- Publish ---------------- */
+  async function publish() {
+    if (busy || !data) return;
+    if (!token) { toast('اول کلید گیت‌هاب را در کادر بالای صفحه وارد و ذخیره کن.', 'err'); $('#tokenInput').focus(); return; }
+    const errs = validate();
+    if (errs.length) { toast('ایرادها را برطرف کن: ' + errs[0] + (errs.length > 1 ? ` (و ${errs.length - 1} مورد دیگر)` : ''), 'err'); return; }
+
+    busy = true;
+    const btn = $('#btnPublish');
+    const oldHtml = btn.innerHTML;
+    btn.disabled = true; btn.textContent = 'در حال انتشار…';
+    try {
+      // snapshot with fresh date
+      const out = clone(data);
+      out.site.updated = todayISO();
+      const json = JSON.stringify(out, null, 2) + '\n';
+
+      // 1) get current sha (if file exists)
+      let sha = null;
+      const head = await fetch(apiUrl() + `?ref=${encodeURIComponent(cfg.branch)}&t=` + Date.now(), { headers: authHeaders(), cache: 'no-store' });
+      if (head.ok) { sha = (await head.json()).sha; }
+      else if (head.status === 401) throw new Error('کلید گیت‌هاب نامعتبر یا منقضی شده است (401)');
+      else if (head.status === 403) throw new Error('دسترسی کلید کافی نیست؛ باید دسترسی Contents = Read and write داشته باشد (403)');
+      else if (head.status !== 404) throw new Error('خطا در خواندن فایل از گیت‌هاب (HTTP ' + head.status + ')');
+
+      // 2) put new content
+      const now = new Date();
+      const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const body = {
+        message: `به‌روزرسانی سایت از ویرایشگر (${stamp})`,
+        content: b64encode(json),
+        branch: cfg.branch
+      };
+      if (sha) body.sha = sha;
+      const res = await fetch(apiUrl(), { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()), body: JSON.stringify(body) });
+      if (!res.ok) {
+        let msg = 'HTTP ' + res.status;
+        try { const e = await res.json(); if (e && e.message) msg = e.message; } catch (e) {}
+        if (res.status === 401) msg = 'کلید گیت‌هاب نامعتبر یا منقضی شده است (401)';
+        if (res.status === 403) msg = 'دسترسی کلید کافی نیست؛ باید Contents = Read and write باشد (403)';
+        if (res.status === 409) msg = 'فایل روی گیت‌هاب تازه‌تر است؛ اول «بارگذاری مجدد» را بزن و بعد منتشر کن (409)';
+        throw new Error(msg);
+      }
+
+      data.site.updated = out.site.updated;
+      lastLoadedJson = currentJson();
+      refreshBadges();
+      renderSiteForm();
+      toast('منتشر شد ✓ حدود ۱ تا ۲ دقیقه بعد سایت به‌روز می‌شود (با Ctrl+F5 تازه‌سازی کن).', 'ok');
+    } catch (err) {
+      toast('انتشار انجام نشد: ' + (err && err.message ? err.message : err), 'err');
+    } finally {
+      busy = false; btn.disabled = false; btn.innerHTML = oldHtml;
+    }
+  }
+
+  /* ---------------- Tasks rendering ---------------- */
+  function renderTasks() {
+    const list = $('#taskList');
+    const tasks = (data && data.tasks) || [];
+    $('#taskCount').textContent = tasks.length ? `${tasks.length} کار` : '';
+    if (!tasks.length) { list.innerHTML = '<li class="empty" style="display:block;border:1px dashed var(--line)">هنوز کاری ثبت نشده. روی «افزودن کار جدید» بزن.</li>'; return; }
+    list.innerHTML = tasks.map((t, i) => {
+      const acc = ACCENTS[t.icon] || ACCENTS.sparkles;
+      const st = ['done', 'progress', 'planned'].includes(t.status) ? t.status : 'done';
+      const stCls = st === 'done' ? 'b-ok' : st === 'progress' ? 'b-prog' : 'b-plan';
+      const tags = Array.isArray(t.tags) ? t.tags.join(' · ') : '';
+      return `<li class="task" data-id="${esc(t.id)}" style="--a1:${acc[0]};--a2:${acc[1]}">
+        <span class="tic">${icon(t.icon)}</span>
+        <div class="tmain">
+          <div class="ttitle">${esc(locFa(t.title) || '(بدون عنوان)')}</div>
+          <div class="tsub">${esc(t.id)}${t.year ? ' · ' + esc(t.year) : ''}${tags ? ' · ' + esc(tags) : ''}</div>
+        </div>
+        <div class="tbadges">
+          <span class="badge ${stCls}">${STATUS_FA[st]}</span>
+          ${t.featured ? '<span class="badge b-feat">ویژه</span>' : ''}
+          ${t.links && t.links.length ? `<span class="badge b-info">${t.links.length} لینک</span>` : ''}
+        </div>
+        <div class="tacts">
+          <button class="btn sm icon" data-act="up" title="بالا" ${i === 0 ? 'disabled' : ''}>↑</button>
+          <button class="btn sm icon" data-act="down" title="پایین" ${i === tasks.length - 1 ? 'disabled' : ''}>↓</button>
+          <button class="btn sm" data-act="edit">ویرایش</button>
+          <button class="btn sm danger" data-act="del">حذف</button>
+        </div>
+      </li>`;
+    }).join('');
+  }
+
+  /* ---------------- Task modal ---------------- */
+  function linkRowHtml(label, url) {
+    return `<div class="linkrow tasklink" data-linkrow>
+      <input data-k="label" placeholder="عنوان (مثلاً GitHub)" value="${esc(label || '')}">
+      <input data-k="url" class="lurl" dir="ltr" placeholder="https://..." value="${esc(url || '')}">
+      <button type="button" class="btn sm danger" data-removeline>حذف</button>
+    </div>`;
+  }
+  function renderTaskLinkRows(links) {
+    const box = $('#linksEdit');
+    const arr = (links && links.length) ? links : [];
+    box.innerHTML = arr.map((l) => linkRowHtml(l.label, l.url)).join('');
+  }
+  function openTaskModal(task) {
+    editingId = task ? task.id : null;
+    $('#modalTitle').textContent = task ? 'ویرایش کار' : 'کار جدید';
+    const t = task || { status: 'done', icon: 'sparkles', year: String(new Date().getFullYear()) };
+    $('#f-id').value = t.id || '';
+    $('#f-id').disabled = false;
+    $('#f-status').value = ['done', 'progress', 'planned'].includes(t.status) ? t.status : 'done';
+    $('#f-icon').value = ICONS[t.icon] ? t.icon : 'sparkles';
+    $('#f-year').value = t.year || '';
+    $('#f-cat-fa').value = locVal(t.category, 'fa'); $('#f-cat-ckb').value = locVal(t.category, 'ckb'); $('#f-cat-kmr').value = locVal(t.category, 'kmr');
+    $('#f-title-fa').value = locVal(t.title, 'fa'); $('#f-title-ckb').value = locVal(t.title, 'ckb'); $('#f-title-kmr').value = locVal(t.title, 'kmr');
+    $('#f-desc-fa').value = locVal(t.description, 'fa'); $('#f-desc-ckb').value = locVal(t.description, 'ckb'); $('#f-desc-kmr').value = locVal(t.description, 'kmr');
+    $('#f-tags').value = Array.isArray(t.tags) ? t.tags.join(', ') : '';
+    $('#f-featured').checked = !!t.featured;
+    renderTaskLinkRows(t.links || []);
+    $('#taskModal').classList.add('open');
+    setTimeout(() => $('#f-id').focus(), 30);
+  }
+  function closeTaskModal() { $('#taskModal').classList.remove('open'); editingId = null; }
+
+  function saveTaskFromModal() {
+    const id = $('#f-id').value.trim();
+    if (!/^[a-zA-Z0-9_-]+$/.test(id)) { toast('شناسه باید فقط حروف انگلیسی، عدد، - یا _ باشد و خالی نباشد.', 'err'); $('#f-id').focus(); return; }
+    const dup = data.tasks.find((t) => t.id === id && t.id !== editingId);
+    if (dup) { toast('این شناسه قبلاً برای کار دیگری استفاده شده. شناسه دیگری بگذار.', 'err'); $('#f-id').focus(); return; }
+    const titleFa = $('#f-title-fa').value.trim();
+    const descFa = $('#f-desc-fa').value.trim();
+    if (!titleFa) { toast('عنوان فارسی را وارد کن.', 'err'); $('#f-title-fa').focus(); return; }
+    if (!descFa) { toast('توضیح فارسی را وارد کن.', 'err'); $('#f-desc-fa').focus(); return; }
+
+    const links = $$('#linksEdit .linkrow').map((row) => ({
+      label: row.querySelector('[data-k="label"]').value.trim(),
+      url: row.querySelector('[data-k="url"]').value.trim()
+    })).filter((l) => l.label || l.url);
+    for (const l of links) {
+      if (!l.label) { toast('یکی از لینک‌های کار عنوان ندارد.', 'err'); return; }
+      if (!/^https?:\/\/\S+$/i.test(l.url)) { toast('آدرس لینک کار باید با https:// شروع شود: ' + l.url, 'err'); return; }
+    }
+    const tags = $('#f-tags').value.split(',').map((s) => s.trim()).filter(Boolean);
+
+    const prev = editingId ? data.tasks.find((t) => t.id === editingId) : null;
+    const order = prev ? ['id', 'status', 'featured', 'icon', 'year', 'category', 'title', 'description', 'tags', 'links'] : ['id', 'status', 'featured', 'icon', 'year', 'category', 'title', 'description', 'tags', 'links'];
+    const src = {
+      id,
+      status: $('#f-status').value,
+      featured: $('#f-featured').checked ? true : undefined,
+      icon: $('#f-icon').value || 'sparkles',
+      year: $('#f-year').value.trim() || undefined,
+      category: locObj($('#f-cat-fa').value, $('#f-cat-ckb').value, $('#f-cat-kmr').value),
+      title: locObj(titleFa, $('#f-title-ckb').value, $('#f-title-kmr').value),
+      description: locObj(descFa, $('#f-desc-ckb').value, $('#f-desc-kmr').value),
+      tags: tags.length ? tags : undefined,
+      links: links.length ? links : undefined
+    };
+    // keep any extra unknown fields that existed before
+    if (prev) for (const k of Object.keys(prev)) if (!(k in src)) src[k] = prev[k];
+    const out = {};
+    for (const k of order) { if (src[k] !== undefined && !(k === 'category' && !Object.keys(src[k]).length)) out[k] = src[k]; }
+    for (const k of Object.keys(src)) if (!(k in out) && src[k] !== undefined) out[k] = src[k];
+
+    if (prev) { const i = data.tasks.findIndex((t) => t.id === editingId); data.tasks[i] = out; }
+    else data.tasks.push(out);
+    closeTaskModal();
+    renderTasks(); refreshBadges();
+    toast('در لیست ذخیره شد ✓ برای اعمال روی سایت، «ذخیره و انتشار در گیت‌هاب» را بزن.', 'ok');
+  }
+
+  /* ---------------- Site form ---------------- */
+  function renderSiteForm() {
+    const site = (data && data.site) || {};
+    ['role', 'bio'].forEach((field) => {
+      ['fa', 'ckb', 'kmr'].forEach((lang) => {
+        const el = document.querySelector(`[data-site="${field}"][data-lang="${lang}"]`);
+        if (el) el.value = locVal(site[field], lang);
+      });
+    });
+    const wrap = $('#linksList');
+    wrap.innerHTML = (site.links || []).map((l) => socialRowHtml(l)).join('');
+  }
+  function socialRowHtml(l) {
+    const type = String((l && l.type) || 'link');
+    const opts = LINK_TYPES.map(([v, label]) => `<option value="${v}" ${v === type ? 'selected' : ''}>${label}</option>`).join('');
+    return `<div class="linkrow socialrow" data-socialrow>
+      <select data-k="type">${opts}</select>
+      <input data-k="label" placeholder="نام (مثلاً Instagram)" value="${esc((l && l.label) || '')}">
+      <input data-k="url" class="lurl" dir="ltr" placeholder="https://..." value="${esc((l && l.url) || '')}">
+      <button type="button" class="btn sm danger" data-removeline>حذف</button>
+    </div>`;
+  }
+  function syncSiteFromForm() {
+    const site = data.site;
+    ['role', 'bio'].forEach((field) => {
+      site[field] = locObj(
+        document.querySelector(`[data-site="${field}"][data-lang="fa"]`).value,
+        document.querySelector(`[data-site="${field}"][data-lang="ckb"]`).value,
+        document.querySelector(`[data-site="${field}"][data-lang="kmr"]`).value
+      );
+    });
+    site.links = $$('#linksList [data-socialrow]').map((row) => ({
+      type: row.querySelector('[data-k="type"]').value,
+      label: row.querySelector('[data-k="label"]').value.trim(),
+      url: row.querySelector('[data-k="url"]').value.trim()
+    })).filter((l) => l.label || l.url);
+    refreshBadges();
+  }
+
+  /* ---------------- Tabs ---------------- */
+  function showTab(name) {
+    $$('.tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+    $('#tab-tasks').hidden = name !== 'tasks';
+    $('#tab-site').hidden = name !== 'site';
+  }
+
+  /* ---------------- Render all ---------------- */
+  function renderAll() {
+    $('#repoLabel').textContent = `${cfg.owner}/${cfg.repo}`;
+    renderTasks();
+    renderSiteForm();
+    refreshBadges();
+  }
+
+  /* ---------------- Events ---------------- */
+  // Tabs
+  $$('.tab').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+  // Header buttons
+  $('#btnPublish').addEventListener('click', publish);
+  $('#btnReload').addEventListener('click', async () => {
+    if (isDirty() && !confirm('تغییرات منتشرنشده از بین می‌رود. مطمئنی می‌خواهی دوباره از گیت‌هاب بارگذاری کنی؟')) return;
+    await loadRemote(false);
+  });
+
+  // Token
+  $('#tokenInput').value = token ? '••••••••••••••••' : '';
+  $('#tokenInput').addEventListener('focus', (e) => { if (token && e.target.value.startsWith('•')) e.target.value = ''; });
+  $('#btnSaveToken').addEventListener('click', () => {
+    const v = $('#tokenInput').value.trim();
+    if (!v) { toast('کلید را وارد کن.', 'err'); return; }
+    token = v; localStorage.setItem(TOKEN_KEY, token);
+    $('#tokenInput').value = '••••••••••••••••';
+    refreshBadges(); toast('کلید ذخیره شد ✓', 'ok');
+  });
+  $('#btnClearToken').addEventListener('click', () => {
+    token = ''; localStorage.removeItem(TOKEN_KEY); $('#tokenInput').value = '';
+    refreshBadges(); toast('کلید حذف شد.', 'ok');
+  });
+  $('#btnTestToken').addEventListener('click', async () => {
+    const inputVal = $('#tokenInput').value.trim();
+    if (!token && inputVal && !inputVal.startsWith('•')) { token = inputVal; localStorage.setItem(TOKEN_KEY, token); $('#tokenInput').value = '••••••••••••••••'; refreshBadges(); }
+    if (!token) { toast('اول کلید را وارد و ذخیره کن.', 'err'); return; }
+    try {
+      const r = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}`, { headers: authHeaders() });
+      if (r.status === 401) throw new Error('کلید نامعتبر یا منقضی است (401)');
+      if (r.ok) { const j = await r.json(); toast(`اتصال برقرار است ✓ دسترسی به مخزن ${j.full_name}`, 'ok'); }
+      else throw new Error('دسترسی به مخزن ممکن نشد (HTTP ' + r.status + ') — مطمئن شو در ساخت کلید، این مخزن را انتخاب کرده‌ای.');
+    } catch (e) { toast('بررسی اتصال ناموفق: ' + e.message, 'err'); }
+  });
+
+  // Add task / modal buttons
+  $('#btnAddTask').addEventListener('click', () => openTaskModal(null));
+  $('#btnCancelTask').addEventListener('click', closeTaskModal);
+  $('#btnSaveTask').addEventListener('click', saveTaskFromModal);
+  $('#taskModal').addEventListener('mousedown', (e) => { if (e.target === $('#taskModal')) closeTaskModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#taskModal').classList.contains('open')) closeTaskModal(); });
+  $('#btnAddTaskLink').addEventListener('click', () => {
+    const box = $('#linksEdit');
+    const div = document.createElement('div');
+    div.innerHTML = linkRowHtml('', '');
+    const row = div.firstElementChild;
+    box.appendChild(row);
+    row.querySelector('[data-k="label"]').focus();
+  });
+  // remove link rows (delegated for both editors)
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest && e.target.closest('[data-removeline]');
+    if (!btn) return;
+    const row = btn.closest('.linkrow');
+    const inSite = row.closest('#linksList');
+    row.remove();
+    if (inSite) syncSiteFromForm();
+  });
+
+  // Task list actions (delegated)
+  $('#taskList').addEventListener('click', (e) => {
+    const btn = e.target.closest && e.target.closest('[data-act]');
+    if (!btn) return;
+    const li = btn.closest('li.task');
+    if (!li) return;
+    const id = li.dataset.id;
+    const idx = data.tasks.findIndex((t) => t.id === id);
+    if (idx < 0) return;
+    const act = btn.dataset.act;
+    if (act === 'edit') openTaskModal(data.tasks[idx]);
+    else if (act === 'del') {
+      const title = locFa(data.tasks[idx].title) || id;
+      if (confirm(`کار «${title}» حذف شود؟ (تا وقتی منتشر نکنی، روی سایت اعمال نمی‌شود)`)) {
+        data.tasks.splice(idx, 1); renderTasks(); refreshBadges(); toast('حذف شد (برای اعمال روی سایت منتشر کن).', 'ok');
+      }
+    } else if (act === 'up' && idx > 0) {
+      [data.tasks[idx - 1], data.tasks[idx]] = [data.tasks[idx], data.tasks[idx - 1]]; renderTasks(); refreshBadges();
+    } else if (act === 'down' && idx < data.tasks.length - 1) {
+      [data.tasks[idx + 1], data.tasks[idx]] = [data.tasks[idx], data.tasks[idx + 1]]; renderTasks(); refreshBadges();
+    }
+  });
+
+  // Site form live sync
+  $('#tab-site').addEventListener('input', (e) => { if (e.target.matches('[data-site], #linksList input, #linksList select')) syncSiteFromForm(); });
+  $('#tab-site').addEventListener('change', (e) => { if (e.target.matches('#linksList select')) syncSiteFromForm(); });
+  $('#btnAddLink').addEventListener('click', () => {
+    data.site.links = data.site.links || [];
+    const box = $('#linksList');
+    const div = document.createElement('div');
+    div.innerHTML = socialRowHtml({ type: 'link', label: '', url: 'https://' });
+    box.appendChild(div.firstElementChild);
+    syncSiteFromForm();
+    box.lastElementChild.querySelector('[data-k="label"]').focus();
+  });
+
+  // Backup / restore
+  $('#btnBackup').addEventListener('click', () => {
+    if (!data) return;
+    const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `tasks-backup-${todayISO()}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast('فایل پشتیبان ذخیره شد ✓', 'ok');
+  });
+  $('#btnRestore').addEventListener('click', () => $('#fileInput').click());
+  $('#fileInput').addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const raw = JSON.parse(await file.text());
+      if (!raw || !Array.isArray(raw.tasks)) throw new Error('ساختار فایل درست نیست (باید tasks داشته باشد)');
+      applyLoaded(raw);
+      toast('فایل پشتیبان بارگذاری شد ✓ (برای اعمال روی سایت منتشر کن)', 'ok');
+    } catch (err) { toast('فایل معتبر نبود: ' + err.message, 'err'); }
+  });
+
+  /* ---------------- Init ---------------- */
+  renderAll();
+  loadRemote(true);
+})();
+</script>
+</body>
+</html>
